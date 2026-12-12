@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dear Brother ♡</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse at top,#30264e,#11172f 60%,#080d20);
+ color:white;
+ font-family:Georgia,serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+#fireworks{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:1;
+}
+
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:35px 18px;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ position:relative;
+ z-index:2;
+}
+
+.screen.active{display:flex}
+
+h1{
+ color:#f8dca9;
+ font-size:clamp(30px,8vw,45px);
+ text-shadow:0 0 20px #f8dca955;
+}
+
+h2{color:#f4d5aa}
+
+p{
+ color:#e8dcf4;
+ line-height:1.9;
+ max-width:490px;
+}
+
+button{
+ border:1px solid #f6d5b5;
+ border-radius:40px;
+ background:linear-gradient(120deg,#e8b6d2,#f5d7a6);
+ color:#291c3c;
+ padding:14px 23px;
+ margin:10px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 0 22px #e9b6dc55;
+}
+
+button:disabled{opacity:.5}
+
+.moon{
+ font-size:65px;
+ animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+ to{filter:drop-shadow(0 0 22px #ffe5a5)}
+}
+
+.stars{
+ position:fixed;
+ color:#ffe5ae;
+ pointer-events:none;
+ animation:twinkle 2s infinite alternate;
+ z-index:0;
+}
+
+@keyframes twinkle{
+ to{opacity:.15;transform:scale(.6)}
+}
+
+.card{
+ width:min(100%,490px);
+ padding:25px;
+ border:1px solid #ffffff35;
+ border-radius:25px;
+ background:#ffffff12;
+ box-shadow:0 0 30px #0003;
+}
+
+.teddy{
+ font-size:100px;
+ animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-15px) rotate(4deg)}
+}
+
+.cake{
+ font-size:90px;
+ animation:glow 2s infinite alternate;
+}
+
+.candle-area{
+ display:flex;
+ justify-content:center;
+ gap:17px;
+ margin:25px 0;
+}
+
+.candle{
+ width:75px;
+ height:115px;
+ border:1px solid #ffffff35;
+ border-radius:13px;
+ background:linear-gradient(90deg,#e9b8d4,#ffe6c1,#d5a5d2);
+ color:#302040;
+ position:relative;
+ cursor:pointer;
+ font-size:12px;
+ font-weight:bold;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ padding:8px 3px;
+ transition:.3s;
+}
+
+.candle:disabled{
+ opacity:.55;
+ cursor:default;
+}
+
+.wick{
+ width:3px;
+ height:12px;
+ background:#49332d;
+ position:absolute;
+ top:-12px;
+}
+
+.flame{
+ position:absolute;
+ top:-45px;
+ font-size:32px;
+ animation:flicker .45s infinite alternate;
+ filter:drop-shadow(0 0 9px orange);
+}
+
+@keyframes flicker{
+ from{transform:scale(.85) rotate(-5deg)}
+ to{transform:scale(1.12) rotate(5deg)}
+}
+
+.candle.off{
+ background:#8d7d91;
+ opacity:.65;
+}
+
+.candle.off .flame{display:none}
+
+.smoke{
+ position:fixed;
+ font-size:28px;
+ pointer-events:none;
+ z-index:12;
+ animation:smokeUp 1.3s forwards;
+}
+
+@keyframes smokeUp{
+ to{transform:translateY(-85px) scale(1.8);opacity:0}
+}
+
+.wind{
+ position:fixed;
+ z-index:11;
+ pointer-events:none;
+ font-size:35px;
+ animation:windAway .7s forwards;
+}
+
+@keyframes windAway{
+ to{transform:translateX(130px) scale(1.5);opacity:0}
+}
+
+.gifts{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+
+.gift{
+ font-size:55px;
+ padding:17px;
+ border:1px solid #ffffff44;
+ border-radius:20px;
+ background:#ffffff12;
+ cursor:pointer;
+}
+
+.gift.opened{
+ opacity:.55;
+ pointer-events:none;
+}
+
+.letter{
+ text-align:left;
+ line-height:2;
+ color:#f2e2f8;
+}
+
+.balloon{
+ position:fixed;
+ bottom:-120px;
+ font-size:55px;
+ animation:rise 5s linear forwards;
+ z-index:10;
+ pointer-events:none;
+}
+
+@keyframes rise{
+ to{transform:translateY(-120vh) rotate(25deg);opacity:0}
+}
+
+.spark{
+ position:fixed;
+ z-index:12;
+ pointer-events:none;
+ font-size:25px;
+ animation:burst 1.5s forwards;
+}
+
+@keyframes burst{
+ to{transform:translateY(-100px) scale(2);opacity:0}
+}
+
+#darkness{
+ position:fixed;
+ inset:0;
+ background:#050716;
+ opacity:0;
+ pointer-events:none;
+ z-index:3;
+ transition:opacity 1.5s;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div id="darkness"></div>
+
+<!-- 1 WELCOME -->
+<section class="screen active" id="s1">
+ <div class="moon">🌙✨</div>
+ <p>A little secret has been waiting for you...</p>
+ <h1>Something Special Awaits You ♡</h1>
+ <p>A little universe has been created just for you.</p>
+ <button onclick="next(2)">Enter Your Surprise ✨</button>
+ <footer>13 December · A day full of love</footer>
+</section>
+
+<!-- 2 TEDDY -->
+<section class="screen" id="s2">
+ <div class="teddy">🧸</div>
+ <h1>A Little Teddy For You!</h1>
+ <p>A little teddy, carrying a big hug.</p>
+ <div class="card">
+  <p>Whenever you need a reminder that someone cares, remember this little gift. ❤️</p>
+ </div>
+ <button onclick="next(3)">There's More Waiting... ♡</button>
+</section>
+
+<!-- 3 CAKE AND THREE CANDLES -->
+<section class="screen" id="s3">
+ <div class="moon">🌙</div>
+ <h1>A Wish Just For You</h1>
+ <p>Close your eyes and make a beautiful wish.</p>
+
+ <div class="card">
+  <div class="cake">🎂</div>
+  <h2>Happy Birthday, My Dear Brother!</h2>
+
+  <p id="candleMessage">
+   Three little candles, three little wishes. ❤️
+  </p>
+
+  <p>Tap each candle to blow it out!</p>
+
+  <div class="candle-area">
+   <button class="candle" onclick="blowCandle(0)">
+    <span class="wick"></span>
+    <span class="flame">🔥</span>
+    1
+   </button>
+
+   <button class="candle" onclick="blowCandle(1)">
+    <span class="wick"></span>
+    <span class="flame">🔥</span>
+    2
+   </button>
+
+   <button class="candle" onclick="blowCandle(2)">
+    <span class="wick"></span>
+    <span class="flame">🔥</span>
+    3
+   </button>
+  </div>
+
+  <p id="candleCount">0 / 3 candles blown</p>
+  <p id="candleWish"></p>
+
+  <button id="nextAfterCandles"
+   style="display:none" onclick="next(4)">
+   Open Your Gifts 🎁
+  </button>
+ </div>
+</section>
+
+<!-- 4 GIFTS -->
+<section class="screen" id="s4">
+ <div class="moon">✨</div>
+ <h1>Three Little Surprises</h1>
+ <p>Every gift carries a little piece of love.</p>
+
+ <div class="gifts">
+  <div class="gift" onclick="openGift(0)">🎁</div>
+  <div class="gift" onclick="openGift(1)">🎁</div>
+  <div class="gift" onclick="openGift(2)">🎁</div>
+ </div>
+
+ <div class="card">
+  <p id="giftText">Choose a gift to discover what's inside.</p>
+ </div>
+
+ <button id="continue" style="display:none"
+ onclick="next(5)">
+ Read Your Letter 💌
+ </button>
+</section>
+
+<!-- 5 LETTER -->
+<section class="screen" id="s5">
+ <div class="moon">💌</div>
+ <h1>A Letter From Your Sister</h1>
+
+ <div class="card letter">
+  My Dear Brother, ❤️
+
+  <br><br>
+  Happy Birthday!
+
+  <br><br>
+  Sometimes life gives us people who aren't connected
+  to us by blood, but somehow become just as important
+  as family.
+
+  <br><br>
+  You are one of those people.
+
+  <br><br>
+  Thank you for being a part of my life.
+  I hope your days are filled with laughter,
+  your dreams turn into reality,
+  and happiness always finds its way to you.
+
+  <br><br>
+  I may not always say it, but you genuinely
+  mean a lot to me.
+
+  <br><br>
+  Distance, time and circumstances can change many
+  things, but you will always have a special place
+  in my heart.
+
+  <br><br>
+  <strong>
+  Not my brother by blood, but my brother by heart.
+  Forever. 🫂
+  </strong>
+
+  <br><br>
+  With endless love,<br>
+  Your sister ♡
+ </div>
+
+ <button onclick="next(6)">
+ One Final Surprise... 🎈
+ </button>
+</section>
+
+<!-- 6 GRAND FINALE -->
+<section class="screen" id="s6">
+ <div class="moon">🎈✨</div>
+ <h1>The Grand Celebration!</h1>
+ <p>All these little surprises were just the beginning.</p>
+ <p>Are you ready for the final birthday magic?</p>
+ <button onclick="celebrate()">Let's Celebrate! 🎉</button>
+</section>
+
+<!-- 7 FINAL MESSAGE -->
+<section class="screen" id="s7">
+ <div class="moon">🌙✨</div>
+ <h1>Happy Birthday, My Dear Brother!</h1>
+ <div style="font-size:75px">🎂🧸🎁</div>
+
+ <div class="card">
+  <h2>You Deserve The World ❤️</h2>
+  <p>
+   May your smile never fade.<br>
+   May your dreams always shine.<br>
+   May happiness follow you everywhere.
+   <br><br>
+   And never forget:
+   You have a sister who is always cheering for you.
+  </p>
+  <h2>You Are The Best Brother I Could Ever Ask For! ♡</h2>
+ </div>
+ <footer>Created with love · 13 December</footer>
+</section>
+
+<script>
+
+// PAGE NAVIGATION
+function next(n){
+ document.querySelectorAll('.screen').forEach(x=>
+  x.classList.remove('active')
+ );
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// STARS
+for(let i=0;i<65;i++){
+ let s=document.createElement('div');
+ s.className='stars';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ s.style.fontSize=(8+Math.random()*14)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+ document.body.appendChild(s);
+}
+
+// THREE INDIVIDUAL CANDLES
+let candlesBlown=0;
+let candleDone=[false,false,false];
+
+function blowCandle(i){
+ if(candleDone[i])return;
+
+ candleDone[i]=true;
+ candlesBlown++;
+
+ const candles=document.querySelectorAll('.candle');
+ const rect=candles[i].getBoundingClientRect();
+
+ candles[i].classList.add('off');
+ candles[i].disabled=true;
+
+ // Smoke
+ let smoke=document.createElement('div');
+ smoke.className='smoke';
+ smoke.innerText='〰️';
+ smoke.style.left=rect.left+20+'px';
+ smoke.style.top=rect.top-35+'px';
+ document.body.appendChild(smoke);
+ setTimeout(()=>smoke.remove(),1400);
+
+ // Magical wind
+ let wind=document.createElement('div');
+ wind.className='wind';
+ wind.innerText='💨';
+ wind.style.left=rect.left-10+'px';
+ wind.style.top=rect.top-30+'px';
+ document.body.appendChild(wind);
+ setTimeout(()=>wind.remove(),800);
+
+ // Mini balloon explosion
+ miniBalloonBurst(rect.left+rect.width/2,rect.top);
+
+ // Sparkles
+ for(let j=0;j<12;j++){
+  setTimeout(sparkle,j*35);
+ }
+
+ document.getElementById('candleCount').innerText=
+ candlesBlown+' / 3 candles blown';
+
+ const wishes=[
+  'First wish: May happiness always find you! ❤️',
+  'Second wish: May every dream come true! 🌟',
+  'Third wish: May your life always be beautiful! 💗'
+ ];
+
+ document.getElementById('candleMessage').innerText=
+ 'One candle, one beautiful wish...';
+
+ document.getElementById('candleWish').innerText=wishes[i];
+
+ if(candlesBlown===3){
+  document.getElementById('candleMessage').innerText=
+  'ALL THREE WISHES HAVE BEEN SENT TO THE UNIVERSE! 🌙';
+
+  document.getElementById('candleWish').innerText=
+  'Happy Birthday, My Dear Brother! 🎂❤️';
+
+  for(let j=0;j<35;j++){
+   setTimeout(sparkle,j*40);
+  }
+
+  setTimeout(()=>{
+   document.getElementById('nextAfterCandles').style.display=
+   'inline-block';
+  },1300);
+ }
+}
+
+// MINI BALLOON EXPLOSION
+function miniBalloonBurst(x,y){
+ const colors=['🎈','💗','🎉','✨','💖'];
+
+ for(let i=0;i<10;i++){
+  let b=document.createElement('div');
+  b.className='spark';
+  b.innerText=colors[Math.floor(Math.random()*colors.length)];
+  b.style.left=(x-20+(Math.random()-.5)*130)+'px';
+  b.style.top=(y-15+(Math.random()-.5)*100)+'px';
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),1500);
+ }
+}
+
+// GIFTS
+let giftCount=0;
+let opened=[];
+
+let messages=[
+ '🧸 A giant teddy hug! You deserve all the warmth and happiness.',
+ '🌟 A lifetime of beautiful memories, dreams and adventures.',
+ '💝 One forever promise: you will always be my dear brother.'
+];
+
+function openGift(i){
+ if(opened.includes(i))return;
+
+ opened.push(i);
+ giftCount++;
+
+ let boxes=document.querySelectorAll('.gift');
+ boxes[i].classList.add('opened');
+ boxes[i].innerText=['🧸','🌟','💝'][i];
+
+ document.getElementById('giftText').innerText=messages[i];
+
+ if(giftCount===3){
+  document.getElementById('giftText').innerText=
+  'Every gift is a little reminder of how special you are. ❤️';
+
+  document.getElementById('continue').style.display='inline-block';
+ }
+}
+
+// SPARKLES
+function sparkle(){
+ let x=document.createElement('div');
+ x.className='spark';
+ x.innerText=['✨','💖','🌟','🎊'][Math.floor(Math.random()*4)];
+ x.style.left=Math.random()*95+'vw';
+ x.style.top=Math.random()*85+'vh';
+ document.body.appendChild(x);
+ setTimeout(()=>x.remove(),1500);
+}
+
+// CONTINUOUS BACKGROUND FIREWORKS
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+
+let particles=[];
+
+function resizeCanvas(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+function firework(x,y){
+ const colors=['#ffd166','#ff8fab','#cdb4ff',
+               '#ffffff','#a8e6cf','#f7b267'];
+
+ for(let i=0;i<65;i++){
+  let angle=Math.random()*Math.PI*2;
+  let speed=1.2+Math.random()*4;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:1,
+   size:1.5+Math.random()*2.5,
+   color:colors[Math.floor(Math.random()*colors.length)]
+  });
+ }
+}
+
+function animateFireworks(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.035;
+  p.vx*=.99;
+  p.life-=.009;
+
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ particles=particles.filter(p=>p.life>0);
+ ctx.globalAlpha=1;
+
+ requestAnimationFrame(animateFireworks);
+}
+
+// Fireworks continue throughout every screen
+setInterval(()=>{
+ firework(
+  30+Math.random()*(canvas.width-60),
+  35+Math.random()*(canvas.height*.48)
+ );
+},1000);
+
+animateFireworks();
+
+// GRAND FINALE: EXTRA FIREWORKS + BALLOONS
+function celebrate(){
+
+ for(let i=0;i<16;i++){
+  setTimeout(()=>{
+   firework(
+    30+Math.random()*(canvas.width-60),
+    40+Math.random()*(canvas.height*.5)
+   );
+  },i*250);
+ }
+
+ for(let i=0;i<65;i++){
+  setTimeout(()=>{
+   let b=document.createElement('div');
+   b.className='balloon';
+   b.innerText=['🎈','🎈','💗','🎈','🎉']
+    [Math.floor(Math.random()*5)];
+   b.style.left=Math.random()*95+'vw';
+   document.body.appendChild(b);
+   setTimeout(()=>b.remove(),5500);
+  },i*85);
+ }
+
+ for(let i=0;i<50;i++){
+  setTimeout(sparkle,i*60);
+ }
+
+ setTimeout(()=>next(7),4500);
+}
+
+</script>
+</body>
+</html>
